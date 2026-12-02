@@ -1,8 +1,8 @@
-# 16: iOS 错误提示与自动重连
+# 17: iOS 错误提示与自动重连
 
 **What to build:** 手机用户遇到会话启动失败，或者通话中服务商出错时，会看到一句能看懂的提示。网络意外断开时，App 会自动重连，最多 3 次，间隔按指数退避逐次拉长；全部失败后，才显示"重新连接"按钮。
 
-**Blocked by:** 15；persona-studio-core 的 04
+**Blocked by:** 16；persona-studio-core 的 04
 
 **Status:** ready-for-agent
 
