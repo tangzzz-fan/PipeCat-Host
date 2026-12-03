@@ -2,4 +2,12 @@
 
 SwiftUI 用户端。最低 iOS 17，通过 SPM 依赖 `PipecatClientIOS` 和 SmallWebRTC 传输。
 
-当前是骨架占位。VRM 原型和通话页分别在 core ticket 03、04 实现。在 Xcode 中打开 `PersonaStudio/` 下的源码，或等后续 ticket 补齐工程文件。
+用 [XcodeGen](https://github.com/yonaskolb/XcodeGen) 生成工程：
+
+```bash
+cd ios
+xcodegen generate
+open PersonaStudio.xcodeproj
+```
+
+在设置页填写局域网后端地址（例如 `http://192.168.1.10:7860`），测试连通性后进入通话。工程允许明文 HTTP 访问局域网。
