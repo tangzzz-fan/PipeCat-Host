@@ -1,5 +1,9 @@
 ## Agent skills
 
+### Lifecycle
+
+Every engineering phase runs a Matt Pocock skill. Name the phase, read that skill's `SKILL.md` in full, then follow it. Map and completion criteria: `docs/agents/lifecycle.md`. Router when the phase is unclear: `/ask-matt`.
+
 ### Issue tracker
 
 Issues and specs live as local markdown files under `.scratch/<feature-slug>/`. See `docs/agents/issue-tracker.md`.

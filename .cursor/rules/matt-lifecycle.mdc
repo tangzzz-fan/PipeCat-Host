@@ -1,0 +1,8 @@
+---
+description: Run the Matt Pocock skill lifecycle for every engineering phase in this repo.
+alwaysApply: true
+---
+
+This repo develops through Matt Pocock skills for the full lifecycle (sharpen → spec → tickets → tdd/implement → code-review → pr → retro, plus triage, diagnosing-bugs, and wayfinder on-ramps).
+
+Name the current phase, then read that skill's `SKILL.md` in full before acting. The map, completion criteria, and pointers live in `docs/agents/lifecycle.md`. Tracker, labels, and glossary layout live in `AGENTS.md`.
