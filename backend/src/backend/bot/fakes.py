@@ -7,6 +7,8 @@ tests observe their effects only through outbound RTVI messages.
 from __future__ import annotations
 
 from pipecat.frames.frames import (
+    AggregatedTextFrame,
+    AggregatedTextProgressFrame,
     Frame,
     LLMContextFrame,
     LLMFullResponseEndFrame,
@@ -73,28 +75,47 @@ class SilentTTS(FrameProcessor):
 
     async def _speak(self, text: str, direction: FrameDirection) -> None:
         await self.push_frame(TTSStartedFrame(), direction)
-        sentence = TTSTextFrame(text=text, text_type=TextType.SENTENCE)
-        sentence.will_be_spoken = True
-        await self.push_frame(sentence, direction)
+        segment = AggregatedTextFrame(text=text, text_type=TextType.SENTENCE)
+        segment.will_be_spoken = True
+        await self.push_frame(segment, direction)
 
         pts = 0
+        cursor = 0
         for word in _words(text):
+            idx = text.find(word, cursor)
+            if idx < 0:
+                idx = cursor
+            end = idx + len(word)
             word_frame = TTSTextFrame(text=word, text_type=TextType.WORD)
             word_frame.will_be_spoken = True
             word_frame.pts = pts
+            word_frame.segment_id = segment.id
             await self.push_frame(word_frame, direction)
+
+            progress = AggregatedTextProgressFrame(
+                segment_id=segment.id,
+                context_id=None,
+                text=text,
+                text_type=TextType.SENTENCE,
+                accumulated_text=text[:end],
+                remaining_text=text[end:],
+            )
+            progress.pts = pts
+            await self.push_frame(progress, direction)
             pts += _WORD_PTS_STEP_NS
+            cursor = end
 
         silence = b"\x00" * int(self._sample_rate * 2 * _SILENCE_MS / 1000)
-        await self.push_frame(
-            TTSAudioRawFrame(
-                audio=silence,
-                sample_rate=self._sample_rate,
-                num_channels=1,
-            ),
-            direction,
+        audio = TTSAudioRawFrame(
+            audio=silence,
+            sample_rate=self._sample_rate,
+            num_channels=1,
         )
-        await self.push_frame(TTSStoppedFrame(), direction)
+        audio.pts = pts
+        await self.push_frame(audio, direction)
+        stopped = TTSStoppedFrame()
+        stopped.pts = pts
+        await self.push_frame(stopped, direction)
 
 
 def _words(text: str) -> list[str]:

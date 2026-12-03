@@ -6,9 +6,11 @@ import {
   PipecatClientProvider,
   usePipecatClient,
   usePipecatClientTransportState,
+  usePipecatConversation,
+  type BotOutputText,
 } from "@pipecat-ai/client-react";
 import { SmallWebRTCTransport } from "@pipecat-ai/small-webrtc-transport";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -29,24 +31,120 @@ const STATUS_LABEL: Record<string, string> = {
   error: "出错",
 };
 
+function isBotOutputText(value: unknown): value is BotOutputText {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "spoken" in value &&
+    "unspoken" in value
+  );
+}
+
+function CaptionText({ value }: { value: unknown }) {
+  const spoken = isBotOutputText(value) ? value.spoken : "";
+  const [highlight, setHighlight] = useState({ before: "", current: "" });
+
+  useEffect(() => {
+    setHighlight((prev) => {
+      const previousSpoken = prev.before + prev.current;
+      if (!spoken) {
+        return { before: "", current: "" };
+      }
+      if (spoken === previousSpoken) {
+        return prev;
+      }
+      if (spoken.startsWith(previousSpoken)) {
+        return {
+          before: previousSpoken,
+          current: spoken.slice(previousSpoken.length),
+        };
+      }
+      return { before: "", current: spoken };
+    });
+  }, [spoken]);
+
+  if (typeof value === "string") {
+    return <span>{value}</span>;
+  }
+  if (!isBotOutputText(value)) {
+    return null;
+  }
+  const { before, current } = highlight;
+  return (
+    <>
+      <span>{before}</span>
+      {current ? (
+        <mark className="rounded-sm bg-amber-200 px-0.5 text-neutral-900">
+          {current}
+        </mark>
+      ) : null}
+      <span className="text-neutral-400">{value.unspoken}</span>
+    </>
+  );
+}
+
+function Transcripts() {
+  const { messages } = usePipecatConversation();
+
+  if (messages.length === 0) {
+    return (
+      <p className="text-sm text-neutral-400">
+        连接后，这里会显示你的转写和角色正在说的句子。
+      </p>
+    );
+  }
+
+  return (
+    <ol className="flex flex-col gap-3">
+      {messages.map((message) => {
+        const isUser = message.role === "user";
+        return (
+          <li
+            key={`${message.role}-${message.createdAt}`}
+            className={
+              isUser
+                ? "rounded-lg bg-neutral-100 px-3 py-2 text-sm text-neutral-800"
+                : "rounded-lg bg-amber-50 px-3 py-2 text-sm text-neutral-900"
+            }
+          >
+            <p className="mb-1 text-xs font-medium text-neutral-500">
+              {isUser ? "你" : "小澄"}
+            </p>
+            <p>
+              {message.parts.map((part, index) => (
+                <CaptionText key={index} value={part.text} />
+              ))}
+            </p>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 function PlaygroundControls() {
   const client = usePipecatClient();
   const transportState = usePipecatClientTransportState();
   const [error, setError] = useState<string | null>(null);
+  const [muted, setMuted] = useState(false);
 
   const isReady = transportState === "ready";
   const isConnecting = [
+    "initializing",
+    "initialized",
     "authenticating",
     "authenticated",
     "connecting",
     "connected",
   ].includes(transportState);
+  const canMute = isReady;
 
   const handleConnect = useCallback(async () => {
     if (!client) {
       return;
     }
     setError(null);
+    setMuted(false);
     try {
       await client.connect({
         webrtcRequestParams: {
@@ -63,8 +161,18 @@ function PlaygroundControls() {
       return;
     }
     setError(null);
+    setMuted(false);
     await client.disconnect();
   }, [client]);
+
+  const handleMuteToggle = useCallback(() => {
+    if (!client) {
+      return;
+    }
+    const nextMuted = !muted;
+    client.enableMic(!nextMuted);
+    setMuted(nextMuted);
+  }, [client, muted]);
 
   const statusText = STATUS_LABEL[transportState] ?? transportState;
 
@@ -76,7 +184,7 @@ function PlaygroundControls() {
           {transportState}
         </span>
       </p>
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         <Button onClick={handleConnect} disabled={isConnecting || isReady}>
           {isConnecting ? "连接中…" : "连接"}
         </Button>
@@ -86,6 +194,14 @@ function PlaygroundControls() {
           disabled={!isReady && !isConnecting}
         >
           断开
+        </Button>
+        <Button
+          variant="outline"
+          onClick={handleMuteToggle}
+          disabled={!canMute}
+          aria-pressed={muted}
+        >
+          {muted ? "取消静音" : "静音"}
         </Button>
       </div>
       {error ? (
@@ -98,21 +214,32 @@ function PlaygroundControls() {
 }
 
 export function Playground() {
-  const client = useMemo(
-    () =>
-      new PipecatClient({
-        transport: new SmallWebRTCTransport({
-          iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
-        }),
-        enableMic: true,
-        enableCam: false,
+  const [client, setClient] = useState<PipecatClient | null>(null);
+
+  useEffect(() => {
+    const instance = new PipecatClient({
+      transport: new SmallWebRTCTransport({
+        iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
       }),
-    [],
-  );
+      enableMic: true,
+      enableCam: false,
+    });
+    setClient(instance);
+    return () => {
+      void instance.disconnect();
+    };
+  }, []);
+
+  if (!client) {
+    return <p className="text-sm text-neutral-500">正在准备试聊页…</p>;
+  }
 
   return (
     <PipecatClientProvider client={client}>
-      <PlaygroundControls />
+      <div className="flex flex-col gap-6">
+        <PlaygroundControls />
+        <Transcripts />
+      </div>
       <PipecatClientAudio />
     </PipecatClientProvider>
   );

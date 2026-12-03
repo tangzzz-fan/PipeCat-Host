@@ -11,10 +11,12 @@ from typing import Any, AsyncIterator
 
 from pipecat.frames.frames import (
     InputTransportMessageFrame,
+    ProposedUserStartedSpeakingFrame,
     TranscriptionFrame,
     UserStartedSpeakingFrame,
     UserStoppedSpeakingFrame,
 )
+from pipecat.processors.frame_processor import FrameProcessor
 from pipecat.processors.frameworks.rtvi.models import PROTOCOL_VERSION
 from pipecat.workers.runner import WorkerRunner
 
@@ -58,6 +60,9 @@ class RTVISession:
             ]
         )
 
+    async def user_starts_speaking(self) -> None:
+        await self.pipeline.worker.queue_frames([ProposedUserStartedSpeakingFrame()])
+
     async def wait_until(
         self,
         predicate: Callable[[], bool],
@@ -79,10 +84,10 @@ class RTVISession:
 
 
 @asynccontextmanager
-async def run_rtvi_session() -> AsyncIterator[RTVISession]:
+async def run_rtvi_session(*, llm: FrameProcessor | None = None) -> AsyncIterator[RTVISession]:
     """Start a pipeline with fakes and tear it down when the test ends."""
     transport = NullTransport()
-    built = build_voice_pipeline(transport)
+    built = build_voice_pipeline(transport, llm=llm)
     runner = WorkerRunner(handle_sigint=False, handle_sigterm=False)
     started = asyncio.Event()
 
