@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Tango", email = "csqingyang@foxmail.com" }
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.165.0",
     "pipecat-ai[cartesia,deepgram,openai,runner,silero,webrtc]>=1.17.0",
@@ -26,3 +26,8 @@ dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
 ]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

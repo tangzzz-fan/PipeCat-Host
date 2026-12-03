@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://persona-studio.local/persona.schema.json",
+  "title": "PersonaConfig",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "greeting"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "greeting": { "type": "string" }
+  }
+}
