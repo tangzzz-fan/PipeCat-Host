@@ -15,3 +15,7 @@ Default five-role vocabulary (needs-triage, needs-info, ready-for-agent, ready-f
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+### Device testing
+
+Real-device and human-judgement checks: `docs/agents/device-testing.md`. Keep coding unless a row is **blocks-dev**.

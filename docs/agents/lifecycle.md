@@ -53,5 +53,5 @@ At the gap between two phases, pick in this order: Continue → `/clear` → `/h
 ## This repo right now
 
 - Specs: `.scratch/persona-studio-core/spec.md`, `.scratch/persona-studio-advanced/spec.md`
-- Work the **frontier**: a ticket whose blockers are done. Core ticket `01` is the first unblocked implementation ticket.
+- Work the **frontier**: a ticket whose blockers are done. Core `01`, `02`, `04` are on `develop`. Next: `05`. Skip `03` (`ready-for-human`; **blocks-dev** for `12` only — see `device-testing.md`).
 - Tracker conventions: `issue-tracker.md` in this folder.
