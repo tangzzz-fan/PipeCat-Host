@@ -1,8 +1,14 @@
 import SwiftUI
 
 struct CallView: View {
+    let persona: Persona
     @Environment(\.dismiss) private var dismiss
-    @StateObject private var session = CallSessionModel()
+    @StateObject private var session: CallSessionModel
+
+    init(persona: Persona) {
+        self.persona = persona
+        _session = StateObject(wrappedValue: CallSessionModel(personaId: persona.id))
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -15,7 +21,7 @@ struct CallView: View {
             captionBlock(title: "你", text: session.userTranscript.isEmpty ? "…" : session.userTranscript)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("小澄")
+                Text(persona.name)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 HStack(spacing: 0) {
@@ -91,6 +97,9 @@ struct CallView: View {
         .navigationBarBackButtonHidden(true)
         .task {
             await session.start()
+        }
+        .onDisappear {
+            session.hangUp()
         }
     }
 

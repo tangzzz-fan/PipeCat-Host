@@ -8,23 +8,46 @@
 
 /* Begin PBXBuildFile section */
 		006430E2A76A03726C6FC562 /* BackendSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 678338382C95560938A63604 /* BackendSettings.swift */; };
+		23229CA0378B725F4E812659 /* Persona.swift in Sources */ = {isa = PBXBuildFile; fileRef = 125F1AB10887CDBC0ABC5DA3 /* Persona.swift */; };
 		4FD12A2042E23BF1949D7DE7 /* CallSessionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36EE99617CB7DF9D6FEAB828 /* CallSessionModel.swift */; };
+		60DA82E43175761D9D8E67CA /* PersonaListModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31BF00C2B2FC3AC41AD1F9A2 /* PersonaListModel.swift */; };
 		689479F21566289CC458BA12 /* PersonaStudioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDE670E63FEB4858B9436A0C /* PersonaStudioApp.swift */; };
+		6C81347205B8404CAB9575BC /* PersonaContractTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C349A44379D43FADDC3FFEE0 /* PersonaContractTests.swift */; };
 		AE40A6E6A2C258B0B010D89E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4E0C22BE19B6174314F461 /* ContentView.swift */; };
 		D8FC739111A79FE9C4028627 /* PipecatClientIOSSmallWebrtc in Frameworks */ = {isa = PBXBuildFile; productRef = 1C00CC027A42EA9C86C81509 /* PipecatClientIOSSmallWebrtc */; };
+		DCE29A0C474095BC2EE3ACF7 /* PersonaClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82AB5FBD2512C4887BDC6F2D /* PersonaClient.swift */; };
+		E49B8D2B26A5755F41A70718 /* xiaocheng.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C788E186B9CF315F4201681 /* xiaocheng.json */; };
 		E77B2959A4203098A40EA51B /* CallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01AFE3C0D21696A7984CB06D /* CallView.swift */; };
 		E7DB6526D905EB9E6C47344B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E19082E1D9C72F94E0E14B3 /* SettingsView.swift */; };
+		ED7EC0D4DE69D65CDC3E780D /* PersonaListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F399382CB077132B9C6340F /* PersonaListView.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6CFB52AE3318C7CD2BDBDE51 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F1369E94B2451DA1ED1F1F79 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6F574A2F1464577A46479EB0;
+			remoteInfo = PersonaStudio;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		01AFE3C0D21696A7984CB06D /* CallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallView.swift; sourceTree = "<group>"; };
+		125F1AB10887CDBC0ABC5DA3 /* Persona.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persona.swift; sourceTree = "<group>"; };
+		31BF00C2B2FC3AC41AD1F9A2 /* PersonaListModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonaListModel.swift; sourceTree = "<group>"; };
 		36EE99617CB7DF9D6FEAB828 /* CallSessionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallSessionModel.swift; sourceTree = "<group>"; };
 		3E19082E1D9C72F94E0E14B3 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		54DBD8120D9E1C191D892C76 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5C788E186B9CF315F4201681 /* xiaocheng.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = xiaocheng.json; sourceTree = "<group>"; };
+		5F399382CB077132B9C6340F /* PersonaListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonaListView.swift; sourceTree = "<group>"; };
 		678338382C95560938A63604 /* BackendSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendSettings.swift; sourceTree = "<group>"; };
+		82AB5FBD2512C4887BDC6F2D /* PersonaClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonaClient.swift; sourceTree = "<group>"; };
 		AE4E0C22BE19B6174314F461 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		C349A44379D43FADDC3FFEE0 /* PersonaContractTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonaContractTests.swift; sourceTree = "<group>"; };
 		DDE670E63FEB4858B9436A0C /* PersonaStudioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonaStudioApp.swift; sourceTree = "<group>"; };
 		DFC992563C45499E3D7ABD39 /* PersonaStudio.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PersonaStudio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EB367F341D3A51A916E1B014 /* PersonaStudioTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PersonaStudioTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -43,8 +66,34 @@
 			isa = PBXGroup;
 			children = (
 				DFC992563C45499E3D7ABD39 /* PersonaStudio.app */,
+				EB367F341D3A51A916E1B014 /* PersonaStudioTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		527BCB6ABD1BC6DD58B458AE /* shared */ = {
+			isa = PBXGroup;
+			children = (
+				609D738208CC785A1B58E44B /* seeds */,
+			);
+			path = shared;
+			sourceTree = "<group>";
+		};
+		609D738208CC785A1B58E44B /* seeds */ = {
+			isa = PBXGroup;
+			children = (
+				5C788E186B9CF315F4201681 /* xiaocheng.json */,
+			);
+			path = seeds;
+			sourceTree = "<group>";
+		};
+		7D0C3357704A501EA0EAE8DE /* Pipecat Host */ = {
+			isa = PBXGroup;
+			children = (
+				527BCB6ABD1BC6DD58B458AE /* shared */,
+			);
+			name = "Pipecat Host";
+			path = ..;
 			sourceTree = "<group>";
 		};
 		976B06A714944515941686F9 /* PersonaStudio */ = {
@@ -55,6 +104,10 @@
 				01AFE3C0D21696A7984CB06D /* CallView.swift */,
 				AE4E0C22BE19B6174314F461 /* ContentView.swift */,
 				54DBD8120D9E1C191D892C76 /* Info.plist */,
+				125F1AB10887CDBC0ABC5DA3 /* Persona.swift */,
+				82AB5FBD2512C4887BDC6F2D /* PersonaClient.swift */,
+				31BF00C2B2FC3AC41AD1F9A2 /* PersonaListModel.swift */,
+				5F399382CB077132B9C6340F /* PersonaListView.swift */,
 				DDE670E63FEB4858B9436A0C /* PersonaStudioApp.swift */,
 				3E19082E1D9C72F94E0E14B3 /* SettingsView.swift */,
 			);
@@ -65,13 +118,42 @@
 			isa = PBXGroup;
 			children = (
 				976B06A714944515941686F9 /* PersonaStudio */,
+				F93C9B62AB1333BF913F734A /* PersonaStudioTests */,
+				7D0C3357704A501EA0EAE8DE /* Pipecat Host */,
 				368380C67CCF189D5CA23944 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		F93C9B62AB1333BF913F734A /* PersonaStudioTests */ = {
+			isa = PBXGroup;
+			children = (
+				C349A44379D43FADDC3FFEE0 /* PersonaContractTests.swift */,
+			);
+			path = PersonaStudioTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		412FA36FBE23B66EBCC21241 /* PersonaStudioTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D0E647F2B401F3563FE58759 /* Build configuration list for PBXNativeTarget "PersonaStudioTests" */;
+			buildPhases = (
+				7B7D9A37D2C23D9FFCD0CA47 /* Sources */,
+				4B81E30AE85CDD2EF2CACBD5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				48AD10781E7E2C622CC0725F /* PBXTargetDependency */,
+			);
+			name = PersonaStudioTests;
+			packageProductDependencies = (
+			);
+			productName = PersonaStudioTests;
+			productReference = EB367F341D3A51A916E1B014 /* PersonaStudioTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		6F574A2F1464577A46479EB0 /* PersonaStudio */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3A83BF345BF6446C93518CF0 /* Build configuration list for PBXNativeTarget "PersonaStudio" */;
@@ -120,11 +202,31 @@
 			projectRoot = "";
 			targets = (
 				6F574A2F1464577A46479EB0 /* PersonaStudio */,
+				412FA36FBE23B66EBCC21241 /* PersonaStudioTests */,
 			);
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		4B81E30AE85CDD2EF2CACBD5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E49B8D2B26A5755F41A70718 /* xiaocheng.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
+		7B7D9A37D2C23D9FFCD0CA47 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6C81347205B8404CAB9575BC /* PersonaContractTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F25C5ADD00E10BB6E161C5F1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -133,12 +235,24 @@
 				4FD12A2042E23BF1949D7DE7 /* CallSessionModel.swift in Sources */,
 				E77B2959A4203098A40EA51B /* CallView.swift in Sources */,
 				AE40A6E6A2C258B0B010D89E /* ContentView.swift in Sources */,
+				23229CA0378B725F4E812659 /* Persona.swift in Sources */,
+				DCE29A0C474095BC2EE3ACF7 /* PersonaClient.swift in Sources */,
+				60DA82E43175761D9D8E67CA /* PersonaListModel.swift in Sources */,
+				ED7EC0D4DE69D65CDC3E780D /* PersonaListView.swift in Sources */,
 				689479F21566289CC458BA12 /* PersonaStudioApp.swift in Sources */,
 				E7DB6526D905EB9E6C47344B /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		48AD10781E7E2C622CC0725F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6F574A2F1464577A46479EB0 /* PersonaStudio */;
+			targetProxy = 6CFB52AE3318C7CD2BDBDE51 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		058618361AAF12DFBE759102 /* Release */ = {
@@ -197,6 +311,24 @@
 			};
 			name = Release;
 		};
+		21B6C500C19ADE645DD7BEB1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = studio.persona.PersonaStudioTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PersonaStudio.app/PersonaStudio";
+			};
+			name = Release;
+		};
 		46227E11100F734A6FAD5FB8 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -214,6 +346,24 @@
 				SDKROOT = iphoneos;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4E1840CE9548C53799C63270 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = studio.persona.PersonaStudioTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PersonaStudio.app/PersonaStudio";
 			};
 			name = Debug;
 		};
@@ -317,6 +467,15 @@
 			buildConfigurations = (
 				46227E11100F734A6FAD5FB8 /* Debug */,
 				5314CD5F45DBA7AF3BD86E89 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D0E647F2B401F3563FE58759 /* Build configuration list for PBXNativeTarget "PersonaStudioTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4E1840CE9548C53799C63270 /* Debug */,
+				21B6C500C19ADE645DD7BEB1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

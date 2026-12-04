@@ -6,6 +6,15 @@ options:
   createIntermediateGroups: true
 settings:
   SWIFT_VERSION: "5.10"
+schemes:
+  PersonaStudio:
+    build:
+      targets:
+        PersonaStudio: all
+        PersonaStudioTests: [test]
+    test:
+      targets:
+        - PersonaStudioTests
 packages:
   PipecatClientIOSSmallWebrtc:
     url: https://github.com/pipecat-ai/pipecat-client-ios-small-webrtc.git
@@ -42,3 +51,18 @@ targets:
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
           NSAllowsLocalNetworking: true
+  PersonaStudioTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: PersonaStudioTests
+      - path: ../shared/seeds
+        type: group
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.persona.PersonaStudioTests
+        GENERATE_INFOPLIST_FILE: true
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    dependencies:
+      - target: PersonaStudio

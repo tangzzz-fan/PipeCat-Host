@@ -25,6 +25,22 @@ struct BackendSettings {
         try endpoint("api/offer")
     }
 
+    static func personasURL() throws -> URL {
+        try endpoint("api/personas")
+    }
+
+    static func resourceURL(_ path: String) -> URL? {
+        if let absolute = URL(string: path), absolute.scheme != nil {
+            return absolute
+        }
+        guard var components = URLComponents(string: urlString) else {
+            return nil
+        }
+        let trimmed = path.hasPrefix("/") ? path : "/" + path
+        components.path = trimmed
+        return components.url
+    }
+
     private static func endpoint(_ path: String) throws -> URL {
         guard var components = URLComponents(string: urlString) else {
             throw BackendSettingsError.invalidURL

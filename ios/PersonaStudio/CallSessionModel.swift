@@ -5,6 +5,8 @@ import PipecatClientIOSSmallWebrtc
 
 @MainActor
 final class CallSessionModel: ObservableObject {
+    let personaId: String
+
     @Published var transportState: TransportState = .disconnected
     @Published var userTranscript = ""
     @Published var botBefore = ""
@@ -19,6 +21,10 @@ final class CallSessionModel: ObservableObject {
     private var client: PipecatClient?
     private var previousSpoken = ""
     private var userHangup = false
+
+    init(personaId: String) {
+        self.personaId = personaId
+    }
 
     var statusLabel: String {
         switch transportState {
@@ -96,7 +102,7 @@ final class CallSessionModel: ObservableObject {
         let params = SmallWebRTCTransportConnectionParams(
             webrtcRequestParams: APIRequest(
                 endpoint: offerURL,
-                requestData: .object(["persona_id": .string("xiaocheng")])
+                requestData: .object(["persona_id": .string(personaId)])
             ),
             iceConfig: ice
         )

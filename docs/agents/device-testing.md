@@ -19,12 +19,12 @@ When a new item needs a phone, a paid Key, or a human choice, add a row. When th
 | iOS VRM renderer choice | core 03 | Build both prototypes on `prototype/ios-vrm`, compare VRMKit vs WKWebView on an iPhone: frame rate, first-load time, look. Pick one and write why. | **Yes → core 12** (iOS VRM avatar). Also holds core 17 until 12 is done. Does **not** block 05–11, 13–16 code. | pending |
 | iOS call smoke | core 04 | Settings: LAN backend URL, health check. Call: greet, barge-in, captions, mute, hangup, reconnect, debug overlay. Mic permission deny/allow. | No. 06 can ship against the existing call page. | pending |
 | Playground live captions | core 02 | Browser with mic + provider Keys: live user transcript, word highlight, mute, barge-in. | No | pending (CI covers RTVI; Cursor browser suppresses WebRTC) |
+| iOS persona list | core 06 | Open app, see names/avatars/bios, tap into a call, hangup returns to list. Unreachable backend shows an error. | No | pending |
 
 ## Later (not yet implemented)
 
 | Item | Ticket | What to do on device | blocks-dev |
 | --- | --- | --- | --- |
-| iOS persona list | core 06 | Open app, see personas, tap into a call | No (after 06 ships) |
 | iOS VRM in call | core 12 | Full-screen avatar, lipsync, expressions | No once 03’s choice is recorded |
 | iOS client tools | core 14 | Reminder + location permissions | No |
 | iOS camera | core 16 | Camera permission, `look_at_camera`, `client.take_photo` | No |
