@@ -4,10 +4,27 @@
   "title": "PersonaConfig",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "greeting"],
+  "required": [
+    "id",
+    "name",
+    "bio",
+    "avatar",
+    "language",
+    "system_prompt",
+    "greeting"
+  ],
   "properties": {
-    "id": { "type": "string" },
-    "name": { "type": "string" },
-    "greeting": { "type": "string" }
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "bio": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "avatar": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "language": { "type": "string", "minLength": 2, "maxLength": 16 },
+    "system_prompt": { "type": "string", "minLength": 1, "maxLength": 8000 },
+    "greeting": { "type": "string", "minLength": 1, "maxLength": 500 }
   }
 }

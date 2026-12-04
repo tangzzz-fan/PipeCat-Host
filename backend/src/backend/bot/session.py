@@ -15,7 +15,7 @@ from pipecat.transports.smallwebrtc.connection import SmallWebRTCConnection
 from pipecat.transports.smallwebrtc.transport import SmallWebRTCTransport
 from pipecat.workers.runner import WorkerRunner
 
-from backend.bot.constants import DEFAULT_GREETING, DEFAULT_PROVIDERS, STUN_URL
+from backend.bot.constants import DEFAULT_PROVIDERS, STUN_URL
 from backend.bot.pipeline import build_voice_pipeline
 from backend.config import Settings, load_settings, missing_provider_keys
 
@@ -24,12 +24,19 @@ async def run_webrtc_session(
     webrtc_connection: SmallWebRTCConnection,
     *,
     settings: Settings | None = None,
+    persona_id: str = "xiaocheng",
 ) -> None:
     """Start a cascade pipeline for one peer connection and run until it ends."""
     settings = settings or load_settings()
     missing = missing_provider_keys(settings)
     if missing:
         raise RuntimeError(f"missing provider keys: {', '.join(missing)}")
+
+    from backend.personas.store import get_store
+
+    persona = get_store().get(persona_id)
+    if persona is None:
+        raise RuntimeError(f"persona not found: {persona_id}")
 
     session_id = str(uuid.uuid4())
     logger.info(
@@ -62,7 +69,8 @@ async def run_webrtc_session(
         stt=stt,
         llm=llm,
         tts=tts,
-        greeting=DEFAULT_GREETING,
+        greeting=persona["greeting"],
+        system_prompt=persona["system_prompt"],
         enable_vad=True,
         conversation_id=session_id,
     )

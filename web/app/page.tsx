@@ -7,7 +7,7 @@ export default function HomePage() {
         <p className="text-sm font-medium text-neutral-500">Persona Studio</p>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">试聊</h1>
         <p className="mt-2 text-neutral-600">
-          点击连接后，小澄会先打招呼。允许麦克风后直接开口说话；插话会打断角色，也可以随时静音。
+          选择角色后点击连接。开场白和人设来自控制台里保存的配置；插话会打断角色，也可以随时静音。
         </p>
       </div>
       <Playground />

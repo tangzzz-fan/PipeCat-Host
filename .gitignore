@@ -13,6 +13,8 @@ node_modules/
 out/
 dist/
 DerivedData/
+backend/data/
+*.db
 *.xcuserdata
 xcuserdata/
 *.xcworkspace/xcuserdata/

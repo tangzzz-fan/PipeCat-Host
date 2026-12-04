@@ -84,10 +84,23 @@ class RTVISession:
 
 
 @asynccontextmanager
-async def run_rtvi_session(*, llm: FrameProcessor | None = None) -> AsyncIterator[RTVISession]:
+async def run_rtvi_session(
+    *,
+    llm: FrameProcessor | None = None,
+    persona_id: str | None = None,
+) -> AsyncIterator[RTVISession]:
     """Start a pipeline with fakes and tear it down when the test ends."""
+    extras: dict[str, str] = {}
+    if persona_id is not None:
+        from backend.personas.store import get_store
+
+        persona = get_store().get(persona_id)
+        if persona is None:
+            raise RuntimeError(f"persona not found: {persona_id}")
+        extras["greeting"] = persona["greeting"]
+        extras["system_prompt"] = persona["system_prompt"]
     transport = NullTransport()
-    built = build_voice_pipeline(transport, llm=llm)
+    built = build_voice_pipeline(transport, llm=llm, **extras)
     runner = WorkerRunner(handle_sigint=False, handle_sigterm=False)
     started = asyncio.Event()
 

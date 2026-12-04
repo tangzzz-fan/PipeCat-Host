@@ -13,6 +13,10 @@ load_dotenv(_REPO_ROOT / ".env")
 load_dotenv(_REPO_ROOT / "backend" / ".env")
 
 
+def repo_root() -> Path:
+    return _REPO_ROOT
+
+
 @dataclass(frozen=True)
 class Settings:
     deepgram_api_key: str | None

@@ -94,7 +94,10 @@ final class CallSessionModel: ObservableObject {
         client = nextClient
 
         let params = SmallWebRTCTransportConnectionParams(
-            webrtcRequestParams: APIRequest(endpoint: offerURL),
+            webrtcRequestParams: APIRequest(
+                endpoint: offerURL,
+                requestData: .object(["persona_id": .string("xiaocheng")])
+            ),
             iceConfig: ice
         )
         nextClient.connect(transportParams: params) { [weak self] result in

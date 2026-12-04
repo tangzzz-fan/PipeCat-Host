@@ -13,9 +13,7 @@ import { SmallWebRTCTransport } from "@pipecat-ai/small-webrtc-transport";
 import { useCallback, useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-
-const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:7860";
+import { BACKEND_URL, fetchPersonas, type Persona } from "@/lib/persona";
 
 const STATUS_LABEL: Record<string, string> = {
   idle: "未连接",
@@ -83,7 +81,7 @@ function CaptionText({ value }: { value: unknown }) {
   );
 }
 
-function Transcripts() {
+function Transcripts({ personaName }: { personaName: string }) {
   const { messages } = usePipecatConversation();
 
   if (messages.length === 0) {
@@ -108,7 +106,7 @@ function Transcripts() {
             }
           >
             <p className="mb-1 text-xs font-medium text-neutral-500">
-              {isUser ? "你" : "小澄"}
+              {isUser ? "你" : personaName}
             </p>
             <p>
               {message.parts.map((part, index) => (
@@ -122,7 +120,15 @@ function Transcripts() {
   );
 }
 
-function PlaygroundControls() {
+function PlaygroundControls({
+  personaId,
+  personas,
+  onPersonaIdChange,
+}: {
+  personaId: string;
+  personas: Persona[];
+  onPersonaIdChange: (id: string) => void;
+}) {
   const client = usePipecatClient();
   const transportState = usePipecatClientTransportState();
   const [error, setError] = useState<string | null>(null);
@@ -149,12 +155,13 @@ function PlaygroundControls() {
       await client.connect({
         webrtcRequestParams: {
           endpoint: `${BACKEND_URL}/api/offer`,
+          requestData: { persona_id: personaId },
         },
       });
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : String(caught));
     }
-  }, [client]);
+  }, [client, personaId]);
 
   const handleDisconnect = useCallback(async () => {
     if (!client) {
@@ -178,6 +185,25 @@ function PlaygroundControls() {
 
   return (
     <div className="flex flex-col gap-4">
+      <label className="flex flex-col gap-1 text-sm">
+        <span className="font-medium text-neutral-800">角色</span>
+        <select
+          className="h-10 rounded-md border border-neutral-200 bg-white px-3"
+          value={personaId}
+          onChange={(event) => onPersonaIdChange(event.target.value)}
+          disabled={isConnecting || isReady}
+        >
+          {personas.length === 0 ? (
+            <option value={personaId}>{personaId}</option>
+          ) : (
+            personas.map((persona) => (
+              <option key={persona.id} value={persona.id}>
+                {persona.name}
+              </option>
+            ))
+          )}
+        </select>
+      </label>
       <p className="text-sm text-neutral-600">
         状态：<span className="font-medium text-neutral-900">{statusText}</span>
         <span className="ml-2 font-mono text-xs text-neutral-400">
@@ -215,6 +241,8 @@ function PlaygroundControls() {
 
 export function Playground() {
   const [client, setClient] = useState<PipecatClient | null>(null);
+  const [personas, setPersonas] = useState<Persona[]>([]);
+  const [personaId, setPersonaId] = useState("xiaocheng");
 
   useEffect(() => {
     const instance = new PipecatClient({
@@ -230,15 +258,37 @@ export function Playground() {
     };
   }, []);
 
+  useEffect(() => {
+    void fetchPersonas()
+      .then((items) => {
+        setPersonas(items);
+        setPersonaId((current) =>
+          items.some((item) => item.id === current)
+            ? current
+            : (items[0]?.id ?? current),
+        );
+      })
+      .catch(() => {
+        setPersonas([]);
+      });
+  }, []);
+
   if (!client) {
     return <p className="text-sm text-neutral-500">正在准备试聊页…</p>;
   }
 
+  const personaName =
+    personas.find((item) => item.id === personaId)?.name ?? personaId;
+
   return (
     <PipecatClientProvider client={client}>
       <div className="flex flex-col gap-6">
-        <PlaygroundControls />
-        <Transcripts />
+        <PlaygroundControls
+          personaId={personaId}
+          personas={personas}
+          onPersonaIdChange={setPersonaId}
+        />
+        <Transcripts personaName={personaName} />
       </div>
       <PipecatClientAudio />
     </PipecatClientProvider>
